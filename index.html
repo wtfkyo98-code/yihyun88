@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet the Dev Team</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- PARA SA ABOUT US/FLOATING ICON-->
+  <div class="floating-btn" id="teamBtn">👥</div>
+
+  <div class="team-section" id="teamSection">
+    <h2>👨‍💻 Our Web Development Team</h2>
+    <p>Meet the passionate developers behind this project</p>
+    <div class="team-members">
+      <div class="member" data-name="Yihyun" data-position="Frontend Developer" data-description="Yihyun specializes in crafting elegant and responsive web interfaces." data-image="yihyun.jpg">Yihyun</div>
+      <div class="member" data-name="Kai" data-position="Backend Developer" data-description="Kai handles server-side logic and ensures system reliability." data-image="kai.jpg">Kai</div>
+      <div class="member" data-name="Sora" data-position="UI/UX Designer" data-description="Sora focuses on creating seamless user experiences." data-image="sora.jpg">Sora</div>
+      <div class="member" data-name="Luna" data-position="Project Manager" data-description="Luna coordinates tasks and ensures project success." data-image="luna.jpg">Luna</div>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <span class="close">&times;</span>
+      <img id="popupImage" src="" alt="">
+      <h3 id="popupName"></h3>
+      <h4 id="popupPosition"></h4>
+      <p id="popupDescription"></p>
+    </div>
+  </div>
+
+  <script>
+    
+    const teamBtn = document.getElementById("teamBtn");
+const teamSection = document.getElementById("teamSection");
+const popup = document.getElementById("popup");
+const closePopup = document.querySelector(".close");
+
+const popupImage = document.getElementById("popupImage");
+const popupName = document.getElementById("popupName");
+const popupPosition = document.getElementById("popupPosition");
+const popupDescription = document.getElementById("popupDescription");
+
+let visible = false;
+
+teamBtn.addEventListener("click", () => {
+  visible = !visible;
+  teamSection.style.display = visible ? "block" : "none";
+  teamSection.style.animation = visible ? "fadeIn 1s ease forwards" : "";
+});
+
+document.querySelectorAll(".member").forEach(member => {
+  member.addEventListener("click", () => {
+    popupImage.src = member.dataset.image;
+    popupName.textContent = member.dataset.name;
+    popupPosition.textContent = member.dataset.position;
+    popupDescription.textContent = member.dataset.description;
+    popup.style.display = "flex";
+  });
+});
+
+closePopup.addEventListener("click", () => {
+  popup.style.display = "none";
+});
+
+window.addEventListener("click", e => {
+  if (e.target === popup) popup.style.display = 
+"none";
+});
+
+    
+    
+    
+    
+    
+    
+  </script>
+</body>
+</html>
